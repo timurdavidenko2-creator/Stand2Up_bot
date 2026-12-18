@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#080914"><title>STAND2UP // ULTRA</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--bg:#080914;--panel:#101426;--panel2:#151b31;--line:#29304c;--text:#f4f6ff;--muted:#929bb9;--violet:#9b5cff;--cyan:#32e6ff;--pink:#ff4fd8;--green:#4cffb0;--gold:#ffd166}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#28205b 0,transparent 35%),radial-gradient(ellipse at 100% 25%,#152b4d 0,transparent 30%),var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:linear-gradient(#58618a22 1px,transparent 1px),linear-gradient(90deg,#58618a22 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+button{font:inherit;color:inherit;cursor:pointer}button:active{transform:scale(.975)}.app{max-width:680px;margin:auto;padding:17px 15px 100px;position:relative}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}.logo{font:900 20px Orbitron;letter-spacing:1.5px}.logo em{font-style:normal;color:var(--cyan);text-shadow:0 0 16px #32e6ff99}.status{border:1px solid #3c4567;background:#141a2d;padding:7px 10px;border-radius:30px;font:700 9px Orbitron;letter-spacing:1px;color:var(--green)}
+.hero{margin:18px 0 14px;padding:22px 19px;border:1px solid #4d3b86;border-radius:23px;background:linear-gradient(130deg,#241a4b 0%,#171c37 54%,#102d40 100%);box-shadow:0 15px 50px #0007,inset 0 1px #ffffff18;position:relative;overflow:hidden}
+.hero:after{content:"S2U";position:absolute;right:-4px;bottom:-25px;font:900 92px Orbitron;color:#ffffff08;transform:rotate(-12deg)}
+.kicker{font:700 9px Orbitron;letter-spacing:2px;color:var(--cyan)}h1{font:900 clamp(27px,7vw,39px) Orbitron;line-height:1.15;margin:9px 0 8px;max-width:420px}h1 span{color:var(--pink);text-shadow:0 0 22px #ff4fd877}.sub{color:#c0c6dc;font-size:12px;line-height:1.55;max-width:390px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px;position:relative;z-index:1}.stat{background:#080c1dbb;border:1px solid #ffffff16;border-radius:14px;padding:11px 9px}.stat b{display:block;font:800 19px Orbitron;color:white}.stat small{font-size:9px;color:#aab3d0;letter-spacing:.7px}
+.levelrow{display:flex;justify-content:space-between;font-size:10px;color:#c5cbe0;margin:16px 1px 6px}.bar{height:7px;background:#080b19;border-radius:20px;overflow:hidden;border:1px solid #ffffff14}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--cyan));box-shadow:0 0 13px var(--cyan);border-radius:20px;transition:width .3s}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 11px}.sectionhead h2{font:800 13px Orbitron;letter-spacing:1px;margin:0}.sectionhead span{font-size:10px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.game{position:relative;text-align:left;min-height:123px;padding:14px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#171d33,#0e1323);box-shadow:0 8px 20px #0003;overflow:hidden}.game:after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;right:-30px;top:-35px;background:var(--glow,#9b5cff);filter:blur(45px);opacity:.28}.game .emoji{font-size:27px}.game b{display:block;font-size:13px;margin:7px 0 2px}.game small{font-size:10px;color:var(--muted)}.game .record{position:absolute;right:11px;top:12px;font-size:9px;color:var(--gold)}
+.panel{display:none;margin-top:12px;padding:16px;border:1px solid #414a70;border-radius:19px;background:linear-gradient(145deg,#171d34,#0d1222);box-shadow:0 12px 35px #0005}.panel.active{display:block;animation:pop .22s ease}@keyframes pop{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.paneltop{display:flex;justify-content:space-between;align-items:center;gap:10px}.panel h3{font:800 14px Orbitron;margin:0}.close{background:#252b42;border:1px solid #404966;border-radius:10px;padding:7px 10px;font-size:11px}.hint{font-size:11px;color:var(--muted);line-height:1.5;margin:9px 0}
+.playfield{margin-top:12px;min-height:140px;border-radius:15px;border:1px solid #ffffff18;background:radial-gradient(circle at center,#252d4a,#101629);display:flex;align-items:center;justify-content:center;text-align:center;padding:15px;font-size:16px;font-weight:800;white-space:pre-line}
+.playfield.go{background:linear-gradient(135deg,#07543e,#087957);border-color:#4cffb0}.playfield.bad{background:linear-gradient(135deg,#682d3b,#321b36)}
+.primary{width:100%;border:0;border-radius:12px;padding:13px 15px;margin-top:11px;background:linear-gradient(90deg,#8b4dff,#4b9dff);font-weight:900;font-size:12px;letter-spacing:.5px;box-shadow:0 6px 20px #6f52ff44}.secondary{border:1px solid #444d70;background:#1a2036;border-radius:11px;padding:10px 12px;font-size:11px}
+.rowbtn{display:flex;gap:8px}.rowbtn>*{flex:1}
+.colorgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.colorbtn{height:55px;border:1px solid #ffffff30;border-radius:12px;font-size:23px;background:#202943}
+input.answer{width:100%;padding:13px;border:1px solid #414b70;border-radius:11px;background:#090e1c;color:white;font-size:17px;margin-top:10px;outline:none}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.achievement{padding:12px;border:1px solid var(--line);border-radius:14px;background:#11182a;min-height:80px}.achievement .aicon{font-size:21px}.achievement b{display:block;font-size:11px;margin:4px 0}.achievement small{font-size:9px;color:var(--muted)}.locked{opacity:.42;filter:grayscale(1)}
+.mission{display:flex;align-items:center;gap:11px;padding:12px;border:1px solid #3d4564;border-radius:14px;background:#131a2d}.mission .mi{font-size:24px}.mission b{font-size:11px}.mission small{display:block;color:var(--muted);font-size:9px;margin-top:3px}
+.nav{position:fixed;z-index:5;bottom:0;left:0;right:0;padding:9px max(12px,calc((100vw - 650px)/2)) calc(9px + env(safe-area-inset-bottom));background:#090c18eF;backdrop-filter:blur(18px);border-top:1px solid #ffffff16;display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.nav button{background:transparent;border:0;color:#7f89a8;font-size:9px;padding:5px 2px}.nav button strong{display:block;font-size:18px;margin-bottom:2px}.nav button.active{color:var(--cyan)}
+.view{display:none}.view.active{display:block}
+.toast{position:fixed;top:15px;left:50%;transform:translate(-50%,-20px);opacity:0;pointer-events:none;background:#17233a;border:1px solid #4a638e;padding:10px 15px;border-radius:12px;font-size:11px;z-index:20;transition:.25s;box-shadow:0 10px 35px #0009}.toast.show{opacity:1;transform:translate(-50%,0)}
+.footer{text-align:center;color:#66708d;font-size:9px;line-height:1.6;margin:25px 0 4px}
+@media(min-width:560px){.grid{grid-template-columns:repeat(3,1fr)}.game{min-height:135px}}
+</style></head>
+<body><main class="app">
+<header><div class="logo">STAND<em>2</em>UP</div><div class="status">● SYSTEM ONLINE</div></header>
+<section class="hero">
+<div class="kicker">WELCOME TO THE ARENA</div><h1>LEVEL UP.<br><span>STAND OUT.</span></h1>
+<div class="sub">Твоя личная аркада. Проверяй реакцию, качай память, бей рекорды и собирай достижения.</div>
+<div class="stats"><div class="stat"><b id="points">0</b><small>CLUB POINTS</small></div><div class="stat"><b id="level">1</b><small>ТВОЙ УРОВЕНЬ</small></div><div class="stat"><b id="played">0</b><small>ИГР СЫГРАНО</small></div></div>
+<div class="levelrow"><span id="rank">ROOKIE</span><span id="xptext">0 / 100 XP</span></div><div class="bar"><i id="xpbar"></i></div>
+</section>
+<div id="homeView" class="view active">
+<div class="sectionhead"><h2>АРЕНА / MINI GAMES</h2><span>Выбери режим ↘</span></div>
+<div class="grid">
+<button class="game" style="--glow:#32e6ff" onclick="openGame('reaction')"><span class="emoji">⚡</span><span class="record" id="rec-reaction">BEST —</span><b>NEON REFLEX</b><small>Проверь скорость реакции</small></button>
+<button class="game" style="--glow:#ff4fd8" onclick="openGame('memory')"><span class="emoji">🧠</span><span class="record" id="rec-memory">BEST —</span><b>MEMORY MATRIX</b><small>Запомни цветовую цепочку</small></button>
+<button class="game" style="--glow:#ffd166" onclick="openGame('tap')"><span class="emoji">👆</span><span class="record" id="rec-tap">BEST —</span><b>TAP FRENZY</b><small>10 секунд на максимум</small></button>
+<button class="game" style="--glow:#4cffb0" onclick="openGame('math')"><span class="emoji">🔢</span><span class="record" id="rec-math">BEST —</span><b>CYBER MATH</b><small>Математика на скорость</small></button>
+<button class="game" style="--glow:#9b5cff" onclick="openGame('sequence')"><span class="emoji">🎯</span><span class="record" id="rec-sequence">BEST —</span><b>NUMBER RUSH</b><small>Найди числа по порядку</small></button>
+<button class="game" style="--glow:#ff835e" onclick="openGame('precision')"><span class="emoji">🎲</span><span class="record" id="rec-precision">BEST —</span><b>PRECISION</b><small>Останови таймер точно</small></button>
+</div>
